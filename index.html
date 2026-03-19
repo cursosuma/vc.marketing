@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario: Validación de conocimientos | Marketing Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #F4F6F8;
+            --bg-card: #FFFFFF;
+            --text-main: #202124;
+            --text-secondary: #5F6368;
+            --bg-option: #F1F3F4;
+            --bg-option-hover: #E8EAED;
+            --color-primary: #D93025;
+            /* Cambiado a rojo UMA */
+            --color-correct: #1E8E3E;
+            --bg-correct: #E6F4EA;
+            --color-incorrect: #D93025;
+            --bg-incorrect: #FCE8E6;
+            --border-color: #DADCE0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            position: relative;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Botón Regresar Animado */
+        .btn-back-anim {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            margin-bottom: 10px;
+        }
+
+        .btn-back-anim svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-back-anim:hover {
+            color: var(--color-primary);
+        }
+
+        .btn-back-anim:hover svg {
+            transform: translateX(-5px);
+        }
+
+        /* Pantallas y Encabezados */
+        .modules-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .modules-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-history-top {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .module-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .module-btn:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(217, 48, 37, 0.1);
+        }
+
+        .module-btn h3 {
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+
+        .module-btn p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Pantalla Quiz */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .icon-btn {
+            background: var(--bg-option);
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .progress-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .progress-segments {
+            display: flex;
+            flex-grow: 1;
+            gap: 4px;
+        }
+
+        .segment {
+            height: 6px;
+            flex-grow: 1;
+            background-color: var(--bg-option);
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+
+        .segment.active {
+            background-color: var(--color-primary);
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .question-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-left: 35px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .option {
+            background-color: var(--bg-option);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+        }
+
+        .option:hover:not(.disabled) {
+            background-color: var(--bg-option-hover);
+        }
+
+        .option.disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            color: var(--text-secondary);
+            font-weight: 500;
+            width: 20px;
+        }
+
+        .option.correct-answer {
+            background-color: var(--bg-correct);
+            border-color: var(--color-correct);
+        }
+
+        .option.wrong-answer {
+            background-color: var(--bg-incorrect);
+            border-color: var(--color-incorrect);
+        }
+
+        .rationale {
+            margin-top: 25px;
+            margin-left: 35px;
+            padding: 20px;
+            background-color: #F8F9FA;
+            border-left: 4px solid var(--color-primary);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        .rationale strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .quiz-footer {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-nav {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background-color: #A50016;
+        }
+
+        .btn-nav:disabled {
+            background-color: #E0E0E0;
+            color: #9E9E9E;
+            cursor: not-allowed;
+        }
+
+        /* Pantalla Resultados e Historial */
+        .results-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .results-emoji {
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        .anim-happy {
+            animation: bounce 1s infinite alternate;
+        }
+
+        .anim-sad {
+            animation: shake 0.5s infinite;
+        }
+
+        .results-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .btn-home {
+            background-color: var(--bg-option);
+            color: var(--text-main);
+            border: none;
+            border-radius: 24px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-home:hover {
+            background-color: var(--border-color);
+        }
+
+        .history-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .mistake-log {
+            background: var(--bg-incorrect);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .mistake-log span {
+            font-weight: 600;
+            color: var(--color-incorrect);
+        }
+
+        .mistake-log .corr {
+            color: var(--color-correct);
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* DISEÑO ADAPTABLE A CELULARES */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .modules-header h1 {
+                font-size: 1.3rem;
+            }
+
+            .btn-history-top {
+                position: relative;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .options-container {
+                margin-left: 0;
+            }
+
+            .rationale {
+                margin-left: 0;
+                border-radius: 8px;
+                border-left: none;
+                border-top: 4px solid var(--color-primary);
+            }
+
+            .quiz-footer {
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .btn-nav {
+                padding: 12px 20px;
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div id="view-modules" class="card">
+            <div class="modules-header">
+                <button class="btn-history-top" onclick="showHistory()">Ver Historial 📊</button>
+                <h1>Cuestionario: Validación de conocimientos</h1>
+                <p style="color: var(--text-secondary);">Marketing Digital y Comercio Electrónico</p>
+            </div>
+            <div class="modules-grid">
+                <button class="module-btn" onclick="showParts(1)">
+                    <h3>Módulo 1</h3>
+                    <p>Período 1 - Fundamentos Empresariales</p>
+                </button>
+                <button class="module-btn" onclick="showParts(2)">
+                    <h3>Módulo 2</h3>
+                    <p>Período 2 - Procesos y Contenidos</p>
+                </button>
+                <button class="module-btn" onclick="showParts(3)">
+                    <h3>Módulo 3</h3>
+                    <p>Período 3 - Estrategia y Ecommerce</p>
+                </button>
+                <button class="module-btn" onclick="showParts(4)">
+                    <h3>Módulo 4</h3>
+                    <p>Período 4 - Planning y CRM</p>
+                </button>
+            </div>
+        </div>
+
+        <div id="view-submodules" class="card hidden">
+            <div style="display: flex; justify-content: flex-start;">
+                <button class="btn-back-anim" onclick="goHome()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Regresar
+                </button>
+            </div>
+            <div class="modules-header" style="margin-top: 10px;">
+                <h1 id="submodules-title">Módulo</h1>
+                <p style="color: var(--text-secondary);">Selecciona la parte que deseas practicar</p>
+            </div>
+            <div class="modules-grid" id="submodules-grid">
+            </div>
+        </div>
+
+        <div id="view-history" class="card hidden">
+            <div class="quiz-header">
+                <div class="quiz-title"><span>📊 Historial de Intentos y Errores</span></div>
+                <button class="icon-btn" onclick="goHome()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="history-container" style="max-height: 60vh; overflow-y: auto; padding-right: 10px;"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-home" onclick="clearHistory()">Borrar Historial</button>
+            </div>
+        </div>
+
+        <div id="view-quiz" class="card hidden">
+            <div class="quiz-header">
+                <div class="quiz-title"><span id="module-title-display">Módulo</span></div>
+                <button class="icon-btn" onclick="goBackToSubmodules()" title="Cerrar y volver a las partes">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="progress-section">
+                <div class="progress-segments" id="progress-bar"></div>
+                <div class="progress-text" id="progress-text">1/x</div>
+            </div>
+            <div id="quiz-content">
+                <div class="question-container">
+                    <div class="question-number" id="q-number">1.</div>
+                    <div class="question-text" id="q-text">Cargando...</div>
+                </div>
+                <div class="options-container" id="options-container"></div>
+                <div class="rationale" id="rationale-container">
+                    <strong>Justificación:</strong> <span id="rationale-text"></span>
+                </div>
+            </div>
+            <div class="quiz-footer">
+                <button class="btn-nav" id="btn-prev" onclick="prevQuestion()">Anterior</button>
+                <button class="btn-nav" id="btn-next" onclick="nextQuestion()">Siguiente</button>
+            </div>
+        </div>
+
+        <div id="view-results" class="card hidden">
+            <div class="results-screen">
+                <div id="result-emoji" class="results-emoji"></div>
+                <h2 id="result-message">¡Completado!</h2>
+                <div class="results-score" id="result-score-text">
+                    <span id="final-correct">0</span> / <span id="final-total">0</span>
+                </div>
+                <button class="btn-nav" style="margin-bottom: 15px;" onclick="showHistory()">Revisar mis
+                    errores</button><br>
+                <button class="btn-home" onclick="goBackToSubmodules()">Volver a las partes</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // BASE DE DATOS DE PREGUNTAS (MARKETING DIGITAL)
+        // ==========================================
+        const quizData = {
+            1: {
+                title: "Módulo 1: Período 1",
+                questions: [
+                    { q: "¿Cuál de las siguientes es una función principal de la gestión empresarial?", options: ["Desarrollo de software", "Toma de decisiones", "Construcción de infraestructuras", "Fabricación de productos"], correctIndex: 1, rationale: "La toma de decisiones es el núcleo de la gestión, guiando el rumbo estratégico y operativo de la empresa." },
+                    { q: "¿Qué autor es conocido por desarrollar la teoría de la administración científica?", options: ["Henri Fayol", "Peter Drucker", "Frederick Taylor", "Max Weber"], correctIndex: 2, rationale: "Frederick Taylor es considerado el padre de la administración científica, enfocándose en la máxima eficiencia productiva." },
+                    { q: "¿Cuál es el propósito de un análisis FODA?", options: ["Evaluar el rendimiento financiero", "Identificar fortalezas, oportunidades, debilidades y amenazas", "Crear una estructura organizativa", "Desarrollar una estrategia de marketing"], correctIndex: 1, rationale: "El análisis FODA es una herramienta estratégica indispensable para evaluar el contexto interno y externo de cualquier organización." },
+                    { q: "¿Cuál es el término utilizado para describir el proceso de establecer objetivos y determinar la mejor manera de lograrlos?", options: ["Planificación", "Organización", "Dirección", "Control"], correctIndex: 0, rationale: "La planificación es la etapa inicial del proceso administrativo donde se traza la hoja de ruta a seguir." },
+                    { q: "Tech Solutions descubrió que su mensaje de marketing no está llegando a su público objetivo. ¿Qué deben hacer para mejorar su estrategia?", options: ["Aumentar el presupuesto de marketing", "Cambiar el precio del producto", "Redefinir su segmento de mercado y ajustar su mensaje de marketing", "Descontinuar el producto"], correctIndex: 2, rationale: "Adaptarse y ajustar el mensaje hacia la audiencia correcta es clave cuando una campaña no resuena como se esperaba." },
+                    { q: "¿Cuál es el objetivo principal de la comunicación empresarial?", options: ["Divertir a los empleados", "Facilitar la toma de decisiones y el logro de objetivos organizacionales", "Mantener relaciones sociales fuera del trabajo", "Realizar encuestas de satisfacción laboral"], correctIndex: 1, rationale: "Una comunicación fluida alinea a todo el equipo, evitando confusiones y facilitando el cumplimiento de las metas." },
+                    { q: "¿Qué término describe el flujo de información de los empleados hacia la alta dirección?", options: ["Comunicación horizontal", "Comunicación ascendente", "Comunicación descendente", "Comunicación lateral"], correctIndex: 1, rationale: "La comunicación ascendente permite a los líderes recibir retroalimentación y conocer la realidad de la base operativa." },
+                    { q: "¿Cuál de los siguientes es un ejemplo de comunicación formal en una empresa?", options: ["Charla informal en el pasillo", "Correo electrónico corporativo", "Almuerzo entre colegas", "Mensaje de texto personal"], correctIndex: 1, rationale: "El correo electrónico es el canal oficial, documentado y estandarizado dentro del entorno corporativo." },
+                    { q: "¿Cuál de los siguientes es un componente esencial de una presentación empresarial efectiva?", options: ["Uso excesivo de jerga técnica", "Claridad y concisión", "Hablar rápido para ahorrar tiempo", "Evitar cualquier interacción con la audiencia"], correctIndex: 1, rationale: "Un mensaje claro y conciso asegura que la audiencia retenga la información importante sin perderse en distracciones." },
+                    { q: "Tech Innovators necesita comunicar una nueva política a empleados con diferentes horarios y ubicaciones. ¿Cuál es la mejor estrategia?", options: ["Enviar un correo electrónico masivo", "Organizar una videoconferencia global obligatoria", "Crear un documento detallado y distribuirlo a través de múltiples canales (correo, intranet, reuniones)", "Anunciar la política en una reunión semanal con los líderes"], correctIndex: 2, rationale: "El uso de la omnicanalidad interna garantiza que la información alcance a todos, independientemente de su disponibilidad horaria." },
+                    { q: "¿Qué es una distribución de frecuencias en estadística?", options: ["Un gráfico que muestra la relación entre dos variables", "Una tabla que muestra la frecuencia de cada categoría de datos", "Un método para calcular la media aritmética", "Un tipo de prueba de hipótesis"], correctIndex: 1, rationale: "Esta tabla resume grandes volúmenes de datos indicando la cantidad exacta de veces que se repite un valor." },
+                    { q: "¿Cuál es la principal característica de una muestra aleatoria simple?", options: ["Todos los individuos tienen la misma probabilidad de ser seleccionados", "Solo se seleccionan individuos con características específicas", "La muestra es siempre la misma", "Se seleccionan individuos intencionalmente"], correctIndex: 0, rationale: "Este método estadístico evita sesgos, asegurando que los resultados puedan extrapolarse a toda la población." },
+                    { q: "¿Qué representa el PIB en economía?", options: ["El total de ingresos personales de una nación", "El valor de todos los bienes y servicios producidos en un país en un año", "La tasa de empleo de un país", "El nivel de precios de una economía"], correctIndex: 1, rationale: "El Producto Interno Bruto es el indicador macroeconómico más utilizado para medir el tamaño y crecimiento de una economía." },
+                    { q: "¿Qué modelo económico ayuda a entender la relación entre la oferta de trabajadores y la demanda de empleo?", options: ["Modelo de oferta y demanda", "Modelo de ingreso-permanente", "Modelo IS-LM", "Modelo de ciclo de vida"], correctIndex: 0, rationale: "Este modelo clásico determina el nivel de empleo y los salarios dentro del mercado laboral competitivo." },
+                    { q: "¿Qué medida económica es más adecuada para calcular la productividad laboral?", options: ["Tasa de empleo", "Producto Interno Bruto (PIB)", "Producción por hora trabajada", "Índice de precios al consumidor (IPC)"], correctIndex: 2, rationale: "La producción por hora relaciona directamente el resultado obtenido con el tiempo invertido por el trabajador." },
+                    { q: "¿Cuál de los siguientes NO es un elemento del marketing mix?", options: ["Producto", "Precio", "Promoción", "Personalización"], correctIndex: 3, rationale: "El marketing mix tradicional se basa en las 4 P: Producto, Precio, Plaza (distribución) y Promoción." },
+                    { q: "¿Cuál es el objetivo principal del marketing digital?", options: ["Reducir el número de clientes", "Aumentar el alcance y la visibilidad online", "Limitar el acceso a la información", "Desarrollar estrategias offline"], correctIndex: 1, rationale: "El entorno digital permite amplificar la presencia de la marca eliminando fronteras geográficas y optimizando la inversión." },
+                    { q: "¿Qué es el posicionamiento de marca?", options: ["Colocar el logo de la empresa en productos de otros", "La imagen mental que los consumidores tienen de una marca", "Ubicar los productos de la marca en tiendas", "La estrategia para aumentar los precios"], correctIndex: 1, rationale: "Es el lugar distintivo y valorado que ocupa tu marca en la mente del target en comparación con la competencia." },
+                    { q: "¿Qué significa el término ROI en marketing?", options: ["Retorno sobre la inversión", "Reducción de opciones de inversión", "Reembolso de oportunidades invertidas", "Recuperación de oferta inicial"], correctIndex: 0, rationale: "El Return On Investment (ROI) es la métrica clave para evaluar si una campaña publicitaria generó ganancias." },
+                    { q: "Una empresa quiere llegar a consumidores más jóvenes. ¿Qué estrategia podría ayudarles?", options: ["Anuncios en revistas para mayores de 50", "Utilizar influencers de redes sociales populares entre los jóvenes", "Reducir la cantidad de productos disponibles", "Aumentar los precios para posicionarse premium"], correctIndex: 1, rationale: "Los influencers generan confianza orgánica y un alcance altísimo y muy segmentado en públicos jóvenes." },
+                    { q: "¿Qué enfoque de segmentación se basa en las actitudes y estilos de vida de los consumidores?", options: ["Segmentación demográfica", "Segmentación geográfica", "Segmentación psicográfica", "Segmentación conductual"], correctIndex: 2, rationale: "La segmentación psicográfica profundiza en los valores, personalidad y forma de vida del consumidor." },
+                    { q: "¿Qué estrategia de precios se utiliza para productos con un alto valor percibido?", options: ["Precios de penetración", "Precios de descremado", "Precios basados en la competencia", "Precios basados en el costo"], correctIndex: 1, rationale: "El descremado (skimming) consiste en lanzar un producto a un precio alto inicial para maximizar ingresos antes de reducirlo." },
+                    { q: "¿Qué estrategia de segmentación se enfoca en satisfacer un segmento muy específico?", options: ["Segmentación masiva", "Segmentación diferenciada", "Segmentación concentrada", "Segmentación indiferenciada"], correctIndex: 2, rationale: "También conocida como marketing de nicho, concentra todos los esfuerzos en un grupo reducido pero muy rentable." },
+                    { q: "¿Cuál es el objetivo principal del marketing?", options: ["Crear productos innovadores", "Satisfacer las necesidades y deseos de los clientes", "Incrementar la producción", "Reducir costos operativos"], correctIndex: 1, rationale: "El marketing moderno pone al consumidor en el centro, creando valor para él a cambio de valor para la empresa." },
+                    { q: "¿Qué herramienta es comúnmente utilizada para analizar el entorno externo de una empresa?", options: ["Análisis FODA", "Matriz BCG", "Marketing mix", "Segmentación del mercado"], correctIndex: 0, rationale: "El análisis FODA (específicamente la matriz de Oportunidades y Amenazas) evalúa factores externos del mercado." },
+                    { q: "¿Qué componente esencial forma parte de un análisis FODA?", options: ["Diversificación", "Oportunidades", "Ampliación de mercado", "Efectividad organizacional"], correctIndex: 1, rationale: "Las Oportunidades representan áreas de crecimiento potencial en el entorno externo de la empresa." },
+                    { q: "¿Qué herramienta visualiza las estrategias competitivas en una industria?", options: ["Análisis PESTEL", "Matriz BCG", "Análisis de las 5 Fuerzas de Porter", "Método Delphi"], correctIndex: 2, rationale: "El modelo de Michael Porter permite medir la intensidad de la competencia y rentabilidad de un sector." },
+                    { q: "¿Cuál es el objetivo principal de establecer metas SMART?", options: ["Maximizar la competencia", "Mejorar la efectividad organizativa", "Alcanzar objetivos específicos y medibles", "Reducir los costos"], correctIndex: 2, rationale: "Una meta SMART garantiza claridad al ser Específica, Medible, Alcanzable, Relevante y a Tiempo." },
+                    { q: "¿Qué tipo de estrategia se enfoca en la expansión de un producto existente en mercados nuevos o adicionales?", options: ["Diversificación", "Desarrollo de productos", "Penetración de mercado", "Fusión y adquisición"], correctIndex: 2, rationale: "Consiste en aumentar la participación de mercado del producto actual mediante mayor promoción y ajustes comerciales." },
+                    { q: "¿Qué herramienta es útil para identificar capacidades internas durante la planificación?", options: ["Matriz FODA (DAFO)", "Análisis PESTEL", "Ciclo de vida del producto", "Matriz de crecimiento"], correctIndex: 0, rationale: "El análisis interno del FODA (Fortalezas y Debilidades) permite reconocer los recursos clave de la organización." }
+                ]
+            },
+            2: {
+                title: "Módulo 2: Período 2 - Procesos y Contenidos",
+                questions: [
+                    {
+                        q: "¿Qué es un proceso en el contexto de la gestión empresarial?",
+                        options: [
+                            "Una tarea individual realizada por un empleado",
+                            "Una serie de actividades interrelacionadas que transforman entradas en salidas",
+                            "Un objetivo estratégico a largo plazo de la organización",
+                            "Un departamento funcional dentro de la empresa"
+                        ],
+                        correctIndex: 1,
+                        rationale: "Un proceso es un conjunto de tareas secuenciales e interrelacionadas que toman insumos (entradas) y generan un producto o servicio de valor (salidas)."
+                    },
+                    {
+                        q: "¿Cuál es el objetivo principal de la gestión por procesos en una organización?",
+                        options: [
+                            "Incrementar el número de empleados en la empresa",
+                            "Mejorar la eficiencia y efectividad de las operaciones",
+                            "Reducir la cantidad de productos vendidos",
+                            "Aumentar los costos de producción"
+                        ],
+                        correctIndex: 1,
+                        rationale: "La gestión por procesos busca optimizar los flujos de trabajo para eliminar cuellos de botella, ahorrar recursos (eficiencia) y lograr mejores resultados (efectividad)."
+                    },
+                    {
+                        q: "¿Qué herramienta se utiliza comúnmente para representar gráficamente los procesos de una organización?",
+                        options: [
+                            "Diagrama de Gantt",
+                            "Diagrama de Pareto",
+                            "Diagrama de flujo",
+                            "Diagrama de Ishikawa"
+                        ],
+                        correctIndex: 2,
+                        rationale: "El diagrama de flujo (flujograma) mapea visualmente cada paso, decisión y secuencia de un proceso mediante el uso de símbolos estandarizados."
+                    },
+                    {
+                        q: "¿Cuál es una característica clave de un proceso bien definido?",
+                        options: [
+                            "Flexibilidad extrema en la ejecución",
+                            "Complejidad innecesaria en las actividades",
+                            "Ausencia de roles y responsabilidades claras",
+                            "Secuencia lógica de actividades y objetivos claros"
+                        ],
+                        correctIndex: 3,
+                        rationale: "Un proceso bien diseñado debe ser estructurado, predecible y tener un inicio, un fin y un propósito (objetivo) claramente establecidos."
+                    },
+                    {
+                        q: "¿Qué significa el término 'mejora continua' en el contexto de la gestión por procesos?",
+                        options: [
+                            "Mantener los procesos sin cambios durante largos períodos de tiempo",
+                            "Realizar cambios radicales en los procesos de manera irregular",
+                            "Incrementar gradualmente la eficiencia y calidad de los procesos de manera constante",
+                            "Reducir la inversión en tecnología para los procesos"
+                        ],
+                        correctIndex: 2,
+                        rationale: "Basada en la filosofía Kaizen, la mejora continua implica realizar ajustes iterativos y constantes para optimizar la calidad a lo largo del tiempo."
+                    },
+                    {
+                        q: "¿Qué elemento es fundamental para crear una historia convincente en el contexto del storytelling?",
+                        options: [
+                            "Uso excesivo de tecnicismos para demostrar conocimiento.",
+                            "Presentación de datos estadísticos de manera cruda.",
+                            "Utilización de emociones y narrativa para conectar con la audiencia.",
+                            "Inclusión de jerga profesional para impresionar al público."
+                        ],
+                        correctIndex: 2,
+                        rationale: "El storytelling efectivo apela a las emociones humanas, permitiendo que la audiencia se identifique con el mensaje más allá de los datos racionales."
+                    },
+                    {
+                        q: "¿Qué papel desempeña el storytelling en el marketing de contenidos?",
+                        options: [
+                            "Generar contenido sin una estructura narrativa clara.",
+                            "Transmitir mensajes clave de manera aburrida y monótona.",
+                            "Crear una conexión emocional con los consumidores y mejorar el engagement.",
+                            "Ignorar por completo la importancia del contenido visual."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Convierte a la marca en un narrador, aumentando la retención del mensaje y la interacción (engagement) al humanizar los valores de la empresa."
+                    },
+                    {
+                        q: "¿Cuál es una característica clave del contenido efectivo en términos de storytelling?",
+                        options: [
+                            "Claridad y simplicidad en la comunicación.",
+                            "Uso exclusivo de vocabulario técnico y complejo.",
+                            "Longitud excesiva y falta de estructura narrativa.",
+                            "Uso de colores brillantes y gráficos complejos."
+                        ],
+                        correctIndex: 0,
+                        rationale: "Una buena historia debe ser fácil de entender y procesar, evitando que el mensaje central se pierda entre detalles innecesarios o complejos."
+                    },
+                    {
+                        q: "¿Qué tipo de contenido es más efectivo para contar historias y conectar con la audiencia?",
+                        options: [
+                            "Publicaciones cortas y directas en redes sociales.",
+                            "Largos informes técnicos llenos de datos.",
+                            "Documentos extensos con tablas y gráficos.",
+                            "Artículos científicos con citas académicas."
+                        ],
+                        correctIndex: 0,
+                        rationale: "En el entorno digital moderno, el micro-storytelling en redes sociales captura la atención limitada del usuario de forma rápida, visual y directa."
+                    },
+                    {
+                        q: "¿Qué elemento es esencial para mantener el interés del público durante una narrativa?",
+                        options: [
+                            "Repetición constante de la información principal.",
+                            "Introducción de personajes y conflictos interesantes.",
+                            "Uso de vocabulario oscuro y complicado.",
+                            "Exclusión de detalles visuales y auditivos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El conflicto (el reto o problema a superar) y los personajes (con quienes el público empatiza) son el motor que impulsa cualquier buena historia."
+                    },
+                    {
+                        q: "¿Qué se entiende por identidad corporativa en el contexto empresarial?",
+                        options: [
+                            "La percepción pública de una empresa basada en sus productos.",
+                            "El conjunto de atributos visuales que representan a una empresa.",
+                            "La estrategia de marketing digital de una empresa.",
+                            "La estructura organizativa interna de una empresa."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La identidad corporativa abarca los elementos tangibles y visuales (logo, colores, tipografía) que la empresa diseña intencionalmente para proyectar su personalidad."
+                    },
+                    {
+                        q: "¿Cuál es la diferencia principal entre identidad y reputación en el ámbito empresarial?",
+                        options: [
+                            "Identidad se refiere a la imagen pública, mientras que reputación se centra en los valores internos de la empresa.",
+                            "Identidad es tangible y reputación es intangible.",
+                            "Identidad es gestionada por marketing, reputación por recursos humanos.",
+                            "Identidad se forma a corto plazo y reputación a largo plazo."
+                        ],
+                        correctIndex: 0,
+                        rationale: "La identidad es cómo la empresa se proyecta y diseña su imagen pública; la reputación es la valoración real sostenida en el tiempo basada en sus valores internos y acciones."
+                    },
+                    {
+                        q: "¿Qué papel desempeñan las comunidades virtuales en la gestión de la reputación corporativa?",
+                        options: [
+                            "No tienen impacto en la reputación corporativa.",
+                            "Pueden influir en la percepción pública y proporcionar retroalimentación instantánea.",
+                            "Solo son relevantes para empresas pequeñas.",
+                            "Son únicamente plataformas de entretenimiento."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Las comunidades en línea amplifican el boca a boca; un cliente satisfecho o insatisfecho puede impactar rápidamente la imagen de la marca ante miles de personas."
+                    },
+                    {
+                        q: "¿Cuál es una estrategia efectiva para gestionar una crisis de reputación en redes sociales?",
+                        options: [
+                            "Ignorar los comentarios negativos y esperar a que la situación se calme.",
+                            "Eliminar todas las cuentas de redes sociales de la empresa.",
+                            "Responder rápidamente con transparencia y empatía, y tomar medidas correctivas si es necesario.",
+                            "Contratar a una agencia de relaciones públicas para ocultar la crisis."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Ocultar o ignorar el problema suele empeorar la crisis. La transparencia, la rapidez y asumir la responsabilidad desarman el conflicto y reconstruyen la confianza."
+                    },
+                    {
+                        q: "Una empresa lanza un producto y usuarios reportan problemas en redes sociales, afectando su reputación. ¿Cuál sería la mejor acción inicial?",
+                        options: [
+                            "Ignorar los comentarios y esperar a que el problema se solucione solo.",
+                            "Responder rápidamente a los usuarios afectados, ofreciendo disculpas y proponiendo soluciones.",
+                            "Eliminar todos los comentarios negativos de las redes sociales.",
+                            "Publicar más contenido promocional para desviar la atención."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La atención al cliente reactiva y empática en canales digitales demuestra que la marca valora a sus usuarios y asume su responsabilidad ante las fallas."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes afirmaciones describe mejor el concepto de comercio electrónico?",
+                        options: [
+                            "El intercambio de bienes y servicios mediante transacciones fisicas en tiendas tradicionales.",
+                            "La compra y venta de productos y servicios a través de plataformas digitales como internet.",
+                            "El proceso de promoción de productos mediante publicidad impresa.",
+                            "La distribución de folletos informativos en eventos corporativos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El e-commerce (comercio electrónico) abarca cualquier transacción comercial que se facilite o ejecute utilizando medios electrónicos e internet."
+                    },
+                    {
+                        q: "Una empresa quiere mejorar su SEO para atraer más tráfico orgánico. ¿Qué acción sería más efectiva?",
+                        options: [
+                            "Incluir texto oculto en la página web para aumentar la densidad de palabras clave.",
+                            "Crear contenido de alta calidad y relevante que responda a las preguntas y necesidades de los usuarios.",
+                            "Comprar enlaces de otros sitios web para aumentar la autoridad del dominio.",
+                            "Utilizar tácticas de keyword stuffing en todas las páginas."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Los algoritmos de Google y otros motores premian el contenido útil, original y bien estructurado (White Hat SEO), penalizando fuertemente las otras tácticas mencionadas."
+                    },
+                    {
+                        q: "Una empresa decide utilizar marketing de influencers. ¿Cuál criterio sería el más relevante al seleccionarlos?",
+                        options: [
+                            "Número total de seguidores del influencer.",
+                            "Tasa de participación (engagement rate) del influencer con su audiencia.",
+                            "Popularidad del influencer en otros medios de comunicación.",
+                            "Cantidad de publicaciones patrocinadas que ha realizado."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Un influencer con muchos seguidores pero poca interacción real no genera impacto. La tasa de participación (engagement) demuestra verdadera influencia y confianza."
+                    },
+                    {
+                        q: "Una empresa quiere incluir un objetivo SMART en su plan de marketing digital. ¿Cuál es el mejor ejemplo?",
+                        options: [
+                            "Aumentar la conciencia de marca.",
+                            "Aumentar las ventas.",
+                            "Incrementar el tráfico del sitio web en un 25% en los próximos seis meses.",
+                            "Obtener más seguidores en redes sociales."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Este objetivo es Específico (tráfico), Medible (25%), Alcanzable, Relevante y a Tiempo (seis meses). Las otras opciones son vagas y no tienen métricas claras."
+                    },
+                    {
+                        q: "Una empresa quiere crear una estrategia de contenidos en redes sociales para atraer a su público. ¿Qué táctica sería más efectiva?",
+                        options: [
+                            "Publicar solo contenido promocional sobre el producto.",
+                            "Compartir solo enlaces a noticias y artículos relacionados con la industria.",
+                            "Crear y compartir contenido visual atractivo, como imágenes y videos, que cuenten historias relacionadas con el uso del producto.",
+                            "Publicar exclusivamente textos largos sin imágenes o videos."
+                        ],
+                        correctIndex: 2,
+                        rationale: "El contenido visual enriquecido con storytelling es el formato más consumido y compartido en redes sociales, generando mayor conexión y recuerdo de marca."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes factores NO es una de las '4 P' del marketing mix?",
+                        options: [
+                            "Producto",
+                            "Precio",
+                            "Promoción",
+                            "Público"
+                        ],
+                        correctIndex: 3,
+                        rationale: "El marketing mix tradicional (Modelo de McCarthy) se basa en las 4 P: Producto, Precio, Plaza (Distribución) y Promoción. El 'Público' no es una P."
+                    },
+                    {
+                        q: "¿Qué estrategia de precio implica establecer un precio alto para un nuevo producto buscando atraer consumidores dispuestos a pagar más por la innovación?",
+                        options: [
+                            "Precios bajos",
+                            "Precios de descremado",
+                            "Precios de penetración",
+                            "Precios basados en el costo"
+                        ],
+                        correctIndex: 1,
+                        rationale: "El descremado (skimming) se usa comúnmente en tecnología de punta para maximizar ingresos iniciales ('descremar' el mercado) antes de que la competencia reduzca los precios."
+                    },
+                    {
+                        q: "¿Qué término se refiere a ofrecer un producto básico a precio muy bajo, con el objetivo de vender productos complementarios a precios altos?",
+                        options: [
+                            "Venta cruzada",
+                            "Venta directa",
+                            "Venta al por mayor",
+                            "Venta a pérdida"
+                        ],
+                        correctIndex: 3,
+                        rationale: "Conocido también como estrategia de 'cebo y anzuelo' (ej: consolas baratas y videojuegos caros), la empresa asume una pérdida inicial para asegurar compras recurrentes rentables."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes factores es más importante para determinar la elasticidad precio de la demanda de un producto?",
+                        options: [
+                            "Disponibilidad de sustitutos cercanos",
+                            "Tamaño del mercado",
+                            "Costo de producción",
+                            "Margen de beneficio"
+                        ],
+                        correctIndex: 0,
+                        rationale: "Si existen muchas alternativas (sustitutos), un pequeño aumento en tu precio hará que los clientes se vayan rápidamente con la competencia, volviendo la demanda altamente elástica."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes estrategias de segmentación de mercado se basa en las diferencias geográficas de los consumidores?",
+                        options: [
+                            "Segmentación demográfica",
+                            "Segmentación conductual",
+                            "Segmentación psicográfica",
+                            "Segmentación geográfica"
+                        ],
+                        correctIndex: 3,
+                        rationale: "Divide el mercado en unidades espaciales como países, regiones, ciudades o climas, reconociendo que las necesidades o preferencias varían según la ubicación."
+                    },
+                    {
+                        q: "¿Cuál describe mejor el propósito de la revisión de literatura en un proyecto de investigación?",
+                        options: [
+                            "Recolectar datos primarios para el estudio.",
+                            "Establecer la relevancia y el contexto teórico del problema de investigación.",
+                            "Definir los objetivos específicos del estudio.",
+                            "Diseñar y aplicar métodos de análisis estadístico."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El marco teórico o revisión de literatura fundamenta el estudio, demostrando qué se sabe del tema, las teorías existentes y los vacíos que la investigación planea llenar."
+                    },
+                    {
+                        q: "¿Qué enfoque de investigación se centra en la comprensión profunda de un fenómeno desde la perspectiva de los participantes?",
+                        options: [
+                            "Cuantitativo",
+                            "Mixto",
+                            "Cualitativo",
+                            "Experimental"
+                        ],
+                        correctIndex: 2,
+                        rationale: "La investigación cualitativa busca explorar significados, experiencias y motivaciones humanas (el 'por qué' y 'cómo') en lugar de simplemente contar datos (el 'cuántos')."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes afirmaciones describe mejor un objetivo de la investigación exploratoria?",
+                        options: [
+                            "Probar hipótesis específicas mediante análisis estadístico.",
+                            "Explorar y entender un tema o problema de investigación poco estudiado.",
+                            "Establecer relaciones causales entre variables.",
+                            "Realizar un estudio detallado sobre un caso específico."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Se utiliza cuando el problema no está claramente definido, permitiendo al investigador familiarizarse con el tema antes de plantear hipótesis formales."
+                    },
+                    {
+                        q: "¿Qué técnica de recolección de datos se utiliza comúnmente en investigaciones cualitativas para obtener datos en profundidad?",
+                        options: [
+                            "Encuestas",
+                            "Experimentos de laboratorio",
+                            "Entrevistas semi-estructuradas",
+                            "Análisis estadístico"
+                        ],
+                        correctIndex: 2,
+                        rationale: "Las entrevistas semi-estructuradas permiten guiar la conversación con preguntas base, pero dando libertad al sujeto para extenderse y profundizar en sus respuestas."
+                    },
+                    {
+                        q: "Un investigador decide utilizar una combinación de encuestas y entrevistas en su estudio. ¿Qué tipo de diseño de investigación está utilizando?",
+                        options: [
+                            "Experimental",
+                            "Cualitativo",
+                            "Cuantitativo",
+                            "Mixto"
+                        ],
+                        correctIndex: 3,
+                        rationale: "El diseño mixto combina la precisión numérica (encuestas cuantitativas) con la profundidad descriptiva (entrevistas cualitativas) para obtener una visión completa del problema."
+                    }
+                ]
+            },
+            3: {
+                title: "Módulo 3: Período 3 - Estrategia y Ecommerce",
+                questions: [
+                    {
+                        q: "¿Cuál de las siguientes definiciones describe mejor la eficiencia en un contexto empresarial?",
+                        options: [
+                            "Lograr los objetivos de la organización utilizando la menor cantidad de recursos posible.",
+                            "Alcanzar los objetivos de la organización de manera oportuna y dentro del presupuesto asignado.",
+                            "Obtener resultados consistentes con los objetivos establecidos por la organización.",
+                            "Mejorar continuamente los procesos para maximizar la producción y minimizar los costos."
+                        ],
+                        correctIndex: 0,
+                        rationale: "La eficiencia se centra en la optimización de los medios: hacer más con menos. Es la capacidad de disponer de los recursos de la mejor manera posible."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes indicadores es más representativo de la eficacia de un proceso?",
+                        options: [
+                            "Tiempo promedio de ciclo de producción.",
+                            "Porcentaje de productos defectuosos.",
+                            "Tasa de utilización de la capacidad.",
+                            "Porcentaje de cumplimiento de los objetivos del proyecto."
+                        ],
+                        correctIndex: 3,
+                        rationale: "A diferencia de la eficiencia (medios), la eficacia mide el impacto o resultado final. Cumplir el objetivo trazado es el indicador directo de que fuiste eficaz."
+                    },
+                    {
+                        q: "¿Qué aspecto se centra principalmente en la eficiencia en la gestión de recursos humanos?",
+                        options: [
+                            "Desarrollo de habilidades y competencias.",
+                            "Satisfacción laboral y compromiso.",
+                            "Minimización del ausentismo laboral.",
+                            "Relación entre salario y productividad."
+                        ],
+                        correctIndex: 3,
+                        rationale: "La relación entre lo que cuesta el recurso humano (salario) y lo que genera (productividad) es una métrica pura de eficiencia de recursos en la gestión del talento."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes enunciados describe mejor la diferencia entre eficacia y eficiencia?",
+                        options: [
+                            "La eficiencia se refiere a hacer las cosas correctas, mientras que la eficacia se refiere a hacer las cosas bien.",
+                            "La eficacia se centra en minimizar el desperdicio, mientras que la eficiencia se centra en maximizar la calidad.",
+                            "La eficacia implica lograr resultados deseables, mientras que la eficiencia implica lograr resultados con el menor uso de recursos.",
+                            "La eficiencia se mide en términos de tiempo, mientras que la eficacia se mide en términos de costos."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Eficacia es dar en el blanco (cumplir el objetivo), mientras que eficiencia es gastar el menor número de flechas posibles para lograrlo (optimizar recursos)."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes factores es más importante para mejorar la productividad laboral?",
+                        options: [
+                            "Aumentar la remuneración de los empleados.",
+                            "Proporcionar un entorno de trabajo seguro y saludable.",
+                            "Implementar tecnología avanzada.",
+                            "Reducir la carga de trabajo de los empleados."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Aunque el entorno es clave, la tecnología avanzada permite automatizar tareas operativas, multiplicando la capacidad de producción del empleado en el mismo tiempo."
+                    },
+                    {
+                        q: "¿Qué tipo de información busca principalmente la inteligencia de mercados?",
+                        options: [
+                            "Datos financieros de la empresa",
+                            "Información sobre tendencias de mercado y competidores",
+                            "Historial de ventas del último año",
+                            "Detalles de la estructura organizativa de la empresa"
+                        ],
+                        correctIndex: 1,
+                        rationale: "La inteligencia de mercados escanea el entorno externo para anticipar movimientos de la competencia, identificar nuevas tendencias y comprender los cambios del consumidor."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes técnicas de investigación es útil para recopilar datos primarios en inteligencia de mercados?",
+                        options: [
+                            "Análisis de datos secundarios",
+                            "Entrevistas a profundidad",
+                            "Revisión de literatura",
+                            "Análisis estadístico"
+                        ],
+                        correctIndex: 1,
+                        rationale: "Los datos primarios son aquellos que la empresa obtiene de primera mano (originales). Una entrevista a profundidad es una técnica directa de recolección primaria."
+                    },
+                    {
+                        q: "¿Qué tipo de análisis se utiliza para identificar segmentos de mercado basados en características demográficas, psicográficas o comportamentales?",
+                        options: [
+                            "Análisis de tendencias",
+                            "Análisis de clúster",
+                            "Análisis competitivo",
+                            "Análisis de regresión"
+                        ],
+                        correctIndex: 1,
+                        rationale: "El análisis de clúster (agrupamiento) agrupa consumidores que comparten similitudes entre sí, creando segmentos de mercado claramente definidos para dirigir estrategias."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes estrategias es una aplicación típica de la inteligencia de mercados?",
+                        options: [
+                            "Diseñar campañas de publicidad",
+                            "Gestionar recursos humanos",
+                            "Evaluar la satisfacción del cliente",
+                            "Monitorear la competencia y el mercado"
+                        ],
+                        correctIndex: 3,
+                        rationale: "Monitorear continuamente el ecosistema comercial permite a la empresa tomar decisiones tácticas o estratégicas proactivas frente a amenazas u oportunidades."
+                    },
+                    {
+                        q: "¿Qué técnica se utiliza para evaluar la demanda potencial de un nuevo producto en un mercado específico?",
+                        options: [
+                            "Análisis de benchmarking",
+                            "Estudios de caso",
+                            "Pronóstico de ventas",
+                            "Análisis de costos"
+                        ],
+                        correctIndex: 2,
+                        rationale: "El pronóstico de ventas (sales forecasting) utiliza datos históricos y estudios de mercado para predecir cuántas unidades se podrían vender en el futuro."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes métricas es más relevante para medir la eficacia de una campaña de marketing en redes sociales?",
+                        options: [
+                            "Número de seguidores",
+                            "Alcance orgánico",
+                            "Tasa de conversión",
+                            "Impresiones"
+                        ],
+                        correctIndex: 2,
+                        rationale: "Las impresiones y seguidores son métricas de vanidad si no generan una acción valiosa. La tasa de conversión mide qué porcentaje del público realizó la acción deseada (comprar, suscribirse)."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes herramientas de marketing es más adecuada para mejorar la comunicación y la interacción con los clientes en tiempo real?",
+                        options: [
+                            "Publicidad impresa",
+                            "Televisión",
+                            "Marketing por correo electrónico",
+                            "Folletos"
+                        ],
+                        correctIndex: 2,
+                        rationale: "En el entorno digital, el email marketing permite enviar mensajes personalizados y automatizados desencadenados por acciones del usuario casi en tiempo real (ej. correos de carrito abandonado)."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes enfoques de marketing se basa en la creación de contenido útil y relevante para atraer y retener a un público objetivo?",
+                        options: [
+                            "Marketing de contenidos",
+                            "Marketing de influencia",
+                            "Marketing viral",
+                            "Marketing de guerrilla"
+                        ],
+                        correctIndex: 0,
+                        rationale: "El Content Marketing educa, entretiene o informa al usuario en lugar de venderle directamente, construyendo confianza y autoridad de marca a mediano plazo."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes métricas es más útil para evaluar el retorno de la inversión (ROI) en una campaña de marketing digital?",
+                        options: [
+                            "Número de seguidores en redes sociales",
+                            "Tasa de clics (CTR)",
+                            "Tasa de rebote",
+                            "Ingresos generados"
+                        ],
+                        correctIndex: 3,
+                        rationale: "El ROI es una métrica financiera. Por lo tanto, se calcula comparando el costo total de la campaña frente a los ingresos monetarios directos generados por la misma."
+                    },
+                    {
+                        q: "Una empresa de moda busca mejorar ventas. ¿Cuál de las siguientes tácticas de marketing de contenido sería más efectiva para lograr este objetivo?",
+                        options: [
+                            "Publicar contenido promocional exclusivamente sobre sus productos.",
+                            "Crear una serie de blogs que destaquen las tendencias de moda actuales y ofrezcan consejos de estilo.",
+                            "Comprar seguidores en redes sociales para aumentar su audiencia.",
+                            "Enviar correos electrónicos promocionales a clientes existentes."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Ofrecer valor a través de consejos de estilo atrae a un público calificado que, al confiar en la experiencia de la marca, será mucho más propenso a realizar una compra."
+                    },
+                    {
+                        q: "¿Qué término se utiliza para describir la interpretación profunda de datos que revelan motivaciones y comportamientos de los consumidores?",
+                        options: [
+                            "Análisis de mercado",
+                            "Insight del consumidor",
+                            "Análisis competitivo",
+                            "Investigación de mercado"
+                        ],
+                        correctIndex: 1,
+                        rationale: "Un 'Insight' es un descubrimiento revelador sobre una verdad oculta del consumidor (un dolor, un deseo no expresado) que detona grandes ideas creativas y comerciales."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes técnicas se utiliza para captar las emociones y percepciones de los consumidores en relación con una marca o producto?",
+                        options: [
+                            "Encuestas cuantitativas",
+                            "Entrevistas estructuradas",
+                            "Grupos focales",
+                            "Escaneo del entorno"
+                        ],
+                        correctIndex: 2,
+                        rationale: "Los Focus Groups (grupos focales) permiten observar el lenguaje no verbal, el debate y las emociones reales de un grupo al probar o discutir un producto o concepto."
+                    },
+                    {
+                        q: "¿Qué concepto se refiere a la capacidad de una marca para crear una conexión emocional profunda y duradera con los consumidores?",
+                        options: [
+                            "Lealtad del consumidor",
+                            "Experiencia de marca",
+                            "Posicionamiento de marca",
+                            "Valor de marca"
+                        ],
+                        correctIndex: 1,
+                        rationale: "La 'Brand Experience' va más allá de la compra del producto; engloba todas las sensaciones, sentimientos y respuestas que el consumidor tiene al interactuar con la marca."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes estrategias se centra en el uso de plataformas digitales para mejorar la interacción y la experiencia del consumidor?",
+                        options: [
+                            "Marketing tradicional",
+                            "Marketing de guerrilla",
+                            "Marketing experiencial",
+                            "Marketing digital"
+                        ],
+                        correctIndex: 3,
+                        rationale: "El Marketing Digital se aprovecha de redes sociales, webs, apps y correos electrónicos para entablar un diálogo bidireccional y personalizado con el cliente."
+                    },
+                    {
+                        q: "¿Qué concepto se refiere a las creencias y valores arraigados que los consumidores tienen sobre una marca y que afectan sus decisiones de compra?",
+                        options: [
+                            "Percepción de marca",
+                            "Identidad de marca",
+                            "Personalidad de marca",
+                            "Imagen de marca"
+                        ],
+                        correctIndex: 3,
+                        rationale: "La Identidad es lo que la empresa quiere proyectar, pero la Imagen de Marca (Brand Image) es lo que el consumidor percibe y cree realmente que es la empresa."
+                    },
+                    {
+                        q: "¿Qué concepto se refiere a la fase del proceso de marketing estratégico que implica la evaluación de las oportunidades de mercado y la selección de mercados meta?",
+                        options: [
+                            "Segmentación de mercado",
+                            "Posicionamiento",
+                            "Planificación estratégica",
+                            "Desarrollo de productos"
+                        ],
+                        correctIndex: 2,
+                        rationale: "La planificación estratégica evalúa hacia dónde debe ir la empresa a largo plazo, analizando su portafolio y decidiendo a qué segmentos o nichos va a apuntar."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes estrategias busca posicionar un producto o servicio en la mente del consumidor en comparación con los competidores?",
+                        options: [
+                            "Marketing transaccional",
+                            "Marketing relacional",
+                            "Marketing de guerrilla",
+                            "Posicionamiento de marca"
+                        ],
+                        correctIndex: 3,
+                        rationale: "El posicionamiento de marca (Brand Positioning) determina el espacio único y diferenciador que quieres ocupar en la mente del consumidor frente a tus competidores directos."
+                    },
+                    {
+                        q: "¿Qué tipo de estrategia de crecimiento implica la venta de productos existentes en mercados nuevos?",
+                        options: [
+                            "Penetración de mercado",
+                            "Desarrollo de mercado",
+                            "Desarrollo de producto",
+                            "Diversificación"
+                        ],
+                        correctIndex: 1,
+                        rationale: "Según la Matriz de Ansoff, llevar el mismo producto que ya vendes a una nueva ciudad, país o nuevo grupo demográfico se llama Desarrollo de Mercado."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes métricas se utiliza para medir la rentabilidad de una inversión en marketing?",
+                        options: [
+                            "Tasa de conversión",
+                            "Retorno sobre la inversión (ROI)",
+                            "Participación de mercado",
+                            "Costo por clic (CPC)"
+                        ],
+                        correctIndex: 1,
+                        rationale: "El ROI expresa en porcentaje cuánto dinero ganó la empresa por cada dólar o centavo invertido en una campaña específica."
+                    },
+                    {
+                        q: "¿Qué tipo de segmentación de mercado se basa en características como la edad, el género, el nivel educativo y la ocupación de los consumidores?",
+                        options: [
+                            "Segmentación demográfica",
+                            "Segmentación conductual",
+                            "Segmentación psicográfica",
+                            "Segmentación geográfica"
+                        ],
+                        correctIndex: 0,
+                        rationale: "La demografía agrupa variables que son fácilmente cuantificables en las poblaciones (edad, sexo, ingresos, estado civil)."
+                    },
+                    {
+                        q: "¿Qué es el 'branding'?",
+                        options: [
+                            "El proceso de creación de un producto.",
+                            "La estrategia de marketing utilizada para incrementar las ventas.",
+                            "El proceso de creación y gestión de una marca.",
+                            "La técnica de venta directa al consumidor."
+                        ],
+                        correctIndex: 2,
+                        rationale: "El branding implica la gestión estructurada de todos los activos vinculados a la marca (nombre, logo, tono de voz, valores) para crear una identidad fuerte."
+                    },
+                    {
+                        q: "¿Qué es la lealtad a la marca?",
+                        options: [
+                            "La capacidad de una marca para atraer a nuevos clientes.",
+                            "La tendencia de los consumidores a seguir comprando la misma marca.",
+                            "La cantidad de productos que una marca puede vender en un año.",
+                            "La estrategia de publicidad utilizada por una marca."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La lealtad o fidelidad de marca se da cuando el cliente recompra el producto de forma sistemática y no considera alternativas, incluso frente a precios más bajos de la competencia."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes estrategias es efectiva para la fidelización de clientes?",
+                        options: [
+                            "Incrementar los precios constantemente.",
+                            "Ofrecer un servicio al cliente excepcional.",
+                            "Reducir la calidad del producto.",
+                            "Cambiar constantemente la imagen de la marca."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Un servicio postventa o de atención al cliente de alto nivel hace que el usuario se sienta valorado, fomentando la confianza y la repetición de compra."
+                    },
+                    {
+                        q: "¿Qué es un 'logotipo'?",
+                        options: [
+                            "Un eslogan publicitario.",
+                            "Una técnica de investigación de mercado.",
+                            "Un símbolo o diseño que representa una marca.",
+                            "Una campaña de marketing digital."
+                        ],
+                        correctIndex: 2,
+                        rationale: "El logotipo es la representación visual, tipográfica y gráfica principal que ayuda a identificar de manera rápida y memorable a una empresa."
+                    },
+                    {
+                        q: "Modax lanzó la línea ecológica EcoStyle con bajas ventas. ¿Qué estrategia mejoraría el reconocimiento y lealtad de la marca?",
+                        options: [
+                            "Reducir el precio de todos sus productos.",
+                            "Implementar una campaña en redes sociales destacando los beneficios ecológicos de sus productos.",
+                            "Cambiar el nombre de la marca a algo más moderno.",
+                            "Limitar la distribución de los productos a tiendas exclusivas."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Los productos ecológicos tienen su valor principal en su propósito. Educar y conectar con la conciencia del consumidor a través de redes construirá un verdadero compromiso de marca."
+                    }
+                ]
+            },
+            4: {
+                title: "Módulo 4: Período 4 - Planning y CRM",
+                questions: [
+                    {
+                        q: "¿Qué es la Responsabilidad Social Corporativa (RSC)?",
+                        options: [
+                            "Una estrategia de marketing para aumentar las ventas.",
+                            "La obligación de una empresa de actuar en beneficio de la sociedad y el medio ambiente.",
+                            "Un tipo de impuesto que las empresas deben pagar.",
+                            "Un programa de formación interna para empleados."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La RSC implica el compromiso ético y voluntario de la empresa para contribuir al desarrollo económico, social y medioambiental sostenible, más allá de las obligaciones legales."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes es una práctica de RSC?",
+                        options: [
+                            "Reducir los costos operativos a cualquier precio.",
+                            "Implementar programas de reciclaje y reducción de residuos.",
+                            "Aumentar los precios de los productos sin mejorar la calidad.",
+                            "Despedir empleados para reducir costos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El reciclaje y la gestión sostenible de residuos son acciones directas de cuidado medioambiental, siendo un pilar fundamental de la Responsabilidad Social."
+                    },
+                    {
+                        q: "¿Qué se entiende por 'sostenibilidad empresarial'?",
+                        options: [
+                            "Incrementar las ganancias anualmente.",
+                            "Asegurar que las operaciones empresariales sean económicamente viables, socialmente equitativas y ambientalmente responsables.",
+                            "Expansión rápida del mercado.",
+                            "Reducir el número de empleados."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La sostenibilidad se basa en la 'triple cuenta de resultados' (Triple Bottom Line), buscando un equilibrio donde se genere riqueza sin comprometer los recursos del futuro."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes opciones es un ejemplo de RSC en la comunidad?",
+                        options: [
+                            "Maximizar los beneficios de los accionistas.",
+                            "Participar en actividades de voluntariado y apoyar causas locales.",
+                            "Implementar publicidad engañosa.",
+                            "Reducir salarios para aumentar las ganancias."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El voluntariado corporativo y el apoyo a la comunidad devuelven valor a la sociedad, fortaleciendo el vínculo y la empatía entre la empresa y su entorno local."
+                    },
+                    {
+                        q: "¿Qué es un 'informe de sostenibilidad'?",
+                        options: [
+                            "Un informe financiero anual.",
+                            "Un documento que describe el impacto ambiental y social de una empresa y sus esfuerzos para mejorar su sostenibilidad.",
+                            "Un resumen de las estrategias de marketing.",
+                            "Un plan de negocios para el próximo año."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Es una herramienta de transparencia fundamental que comunica a los inversores y al público el desempeño no financiero de la organización (temas ESG)."
+                    },
+                    {
+                        q: "¿Qué significa CRM?",
+                        options: [
+                            "Customer Resource Management",
+                            "Customer Relationship Management",
+                            "Client Resource Management",
+                            "Client Relationship Management"
+                        ],
+                        correctIndex: 1,
+                        rationale: "CRM (Gestión de las Relaciones con los Clientes) es tanto una estrategia de negocio como un software para administrar y analizar las interacciones con los usuarios."
+                    },
+                    {
+                        q: "¿Cuál es el objetivo principal de un sistema CRM?",
+                        options: [
+                            "Aumentar los precios de los productos.",
+                            "Reducir el número de empleados.",
+                            "Mejorar la relación con los clientes y gestionar la información de manera eficiente.",
+                            "Incrementar la producción de la empresa."
+                        ],
+                        correctIndex: 2,
+                        rationale: "El CRM centraliza los datos para personalizar la atención, anticipar las necesidades del usuario y, en última instancia, aumentar la fidelización y las ventas."
+                    },
+                    {
+                        q: "¿Qué tipo de datos se suelen almacenar en un sistema CRM?",
+                        options: [
+                            "Información financiera de la empresa.",
+                            "Datos de clientes, historial de compras y preferencias de los clientes.",
+                            "Inventarios de productos.",
+                            "Información sobre la competencia."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Almacena todas las interacciones (correos, llamadas), datos de contacto, hábitos de consumo y tickets de soporte para tener una vista 360 del cliente."
+                    },
+                    {
+                        q: "¿Qué es el 'data mining' en el contexto de CRM?",
+                        options: [
+                            "El proceso de eliminar datos antiguos de la base de datos.",
+                            "La técnica de analizar grandes conjuntos de datos para encontrar patrones y tendencias que puedan utilizarse para tomar decisiones informadas.",
+                            "La creación de nuevos registros de clientes.",
+                            "La implementación de sistemas de seguridad en la base de datos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La minería de datos aplicada al CRM extrae conocimiento valioso (como predecir fugas de clientes o recomendar productos) a partir del Big Data acumulado."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes es una ventaja de utilizar un sistema CRM?",
+                        options: [
+                            "Reducción del número de empleados necesarios.",
+                            "Mejora en la eficiencia operativa y en la satisfacción del cliente.",
+                            "Incremento inmediato de las ventas sin necesidad de otras estrategias.",
+                            "Eliminación de la necesidad de marketing."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Al automatizar procesos de ventas y centralizar la información, el equipo ahorra tiempo y el usuario recibe un trato mucho más rápido, coherente y personalizado."
+                    },
+                    {
+                        q: "¿Qué es el storytelling transmedia?",
+                        options: [
+                            "La narración de una historia a través de un solo medio.",
+                            "La narración de una historia a través de múltiples plataformas y formatos, donde cada medio hace una contribución única a la historia.",
+                            "La creación de contenido publicitario en redes sociales.",
+                            "La producción de contenido solo en formato digital."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El transmedia expande el universo narrativo. No es repetir el mismo mensaje en cada red, sino contar una parte diferente (y complementaria) de la historia en cada canal."
+                    },
+                    {
+                        q: "¿Cuál es un ejemplo de una estrategia transmedia efectiva?",
+                        options: [
+                            "Publicar el mismo contenido en todas las plataformas sociales.",
+                            "Desarrollar una serie de televisión, un videojuego y un cómic que expandan diferentes aspectos de una misma historia.",
+                            "Utilizar solo anuncios impresos para promover un producto.",
+                            "Mantener el contenido exclusivamente en un blog."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Como ocurre con grandes franquicias (ej. Marvel o Star Wars), cada formato aporta una nueva pieza del rompecabezas narrativo, invitando al usuario a explorar más."
+                    },
+                    {
+                        q: "¿Qué papel juega la audiencia en una estrategia transmedia?",
+                        options: [
+                            "La audiencia no tiene ningún papel activo.",
+                            "La audiencia puede participar activamente y contribuir al desarrollo de la historia a través de diversas plataformas.",
+                            "La audiencia solo consume contenido pasivamente.",
+                            "La audiencia solo se involucra a través de encuestas de opinión."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El consumidor moderno ('prosumidor') es clave en el transmedia; los fans debaten, crean teorías y hasta generan contenido propio que alimenta el ecosistema de la marca."
+                    },
+                    {
+                        q: "¿Qué es un 'mundo narrativo' en el contexto transmedia?",
+                        options: [
+                            "Un conjunto de instrucciones para crear contenido.",
+                            "Un universo coherente y consistente en el que se desarrollan historias a través de múltiples plataformas.",
+                            "Un software utilizado para editar videos.",
+                            "Una herramienta de análisis de datos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Es el ecosistema completo (con sus propias reglas, personajes y mitología) que permite que múltiples tramas coexistan sin contradecirse en diferentes medios."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes es un beneficio clave de una estrategia transmedia?",
+                        options: [
+                            "Aumentar la complejidad de la gestión de contenido.",
+                            "Incrementar el alcance y la participación de la audiencia mediante la utilización de múltiples puntos de contacto.",
+                            "Reducir la necesidad de creatividad en la producción de contenido.",
+                            "Limitar la difusión del contenido a un solo tipo de audiencia."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Al usar diferentes formatos (un videojuego para gamers, un podcast para oyentes), captas a diferentes tipos de audiencias y las sumerges profundamente en tu marca."
+                    },
+                    {
+                        q: "¿Qué es el ciclo de vida de un proyecto?",
+                        options: [
+                            "Un conjunto de normas para la gestión de calidad.",
+                            "Las fases por las que pasa un proyecto desde su inicio hasta su cierre.",
+                            "Una herramienta para evaluar riesgos.",
+                            "Un sistema de seguimiento de inventario."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Generalmente incluye las etapas lógicas de iniciación, planificación, ejecución, monitoreo/control y cierre del proyecto."
+                    },
+                    {
+                        q: "¿Cuál de las siguientes es una técnica común para identificar riesgos en un proyecto?",
+                        options: [
+                            "Reuniones de equipo.",
+                            "Análisis de SWOT (Fortalezas, Debilidades, Oportunidades y Amenazas).",
+                            "Revisión de contratos.",
+                            "Diseño de prototipos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "El análisis SWOT (o FODA) es vital en Project Design para anticipar las amenazas externas y debilidades internas que podrían poner en riesgo el éxito de la campaña o proyecto."
+                    },
+                    {
+                        q: "¿Qué es un entregable en la gestión de proyectos?",
+                        options: [
+                            "Un documento de requisitos.",
+                            "Un resultado tangible o intangible producido como parte del proyecto.",
+                            "Un informe financiero.",
+                            "Un plan de comunicación."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Un entregable (deliverable) es el producto, servicio, campaña o documento final que debe completarse para satisfacer los requisitos del cliente o sponsor."
+                    },
+                    {
+                        q: "¿Cuál es el propósito principal de una evaluación de proyectos?",
+                        options: [
+                            "Asignar tareas a los miembros del equipo.",
+                            "Determinar el presupuesto del proyecto.",
+                            "Medir la efectividad y el impacto del proyecto para mejorar futuras iniciativas.",
+                            "Definir el alcance del proyecto."
+                        ],
+                        correctIndex: 2,
+                        rationale: "La evaluación post-proyecto permite documentar las lecciones aprendidas para no repetir errores y replicar las buenas prácticas en campañas futuras."
+                    },
+                    {
+                        q: "¿Qué es la gestión de alcance en un proyecto?",
+                        options: [
+                            "La planificación del presupuesto.",
+                            "El proceso de definir y controlar lo que está y lo que no está incluido en el proyecto.",
+                            "La contratación de personal.",
+                            "La identificación de riesgos."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Evita el famoso 'scope creep' (corrupción del alcance), asegurando que el equipo trabaje estrictamente en lo acordado sin desviar tiempo o presupuesto en extras no planificados."
+                    },
+                    {
+                        q: "¿Qué es el ROI (Return on Investment) en el contexto de las campañas publicitarias?",
+                        options: [
+                            "Reducción de Operaciones Internas.",
+                            "Retorno sobre la Inversión.",
+                            "Revisión de Objetivos Implementados.",
+                            "Recopilación de Operaciones Integradas."
+                        ],
+                        correctIndex: 1,
+                        rationale: "Es el indicador financiero fundamental que muestra la rentabilidad de una campaña, comparando el beneficio monetario obtenido frente al costo de la pauta publicitaria."
+                    },
+                    {
+                        q: "¿Cuál de los siguientes canales es una forma de publicidad digital basada en el pago por clic (PPC)?",
+                        options: [
+                            "SEO (Optimización en Motores de Búsqueda).",
+                            "Email marketing.",
+                            "Anuncios en redes sociales.",
+                            "Publicidad impresa."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Plataformas como Facebook Ads o Google Ads utilizan frecuentemente el modelo PPC, donde el anunciante no paga por mostrarse, sino solo cuando un usuario hace clic en el anuncio."
+                    },
+                    {
+                        q: "¿Qué métrica se utiliza para medir la efectividad de una campaña de email marketing?",
+                        options: [
+                            "CTR (Click Through Rate).",
+                            "ROI (Return on Investment).",
+                            "CPA (Costo por Adquisición).",
+                            "CPC (Costo por Clic)."
+                        ],
+                        correctIndex: 0,
+                        rationale: "El CTR mide el porcentaje de personas que hicieron clic en un enlace dentro del correo frente al total de personas que lo abrieron, indicando el nivel de interés generado."
+                    },
+                    {
+                        q: "La marca 'ChicStyle' desea promocionar ropa deportiva a través de influencers. ¿Qué beneficio principal ofrece esta campaña?",
+                        options: [
+                            "Mayor control sobre el contenido generado.",
+                            "Alcance limitado a nichos específicos.",
+                            "Credibilidad y autenticidad entre los seguidores del influencer.",
+                            "Reducción significativa en los costos de marketing."
+                        ],
+                        correctIndex: 2,
+                        rationale: "Las audiencias modernas confían mucho más en las recomendaciones orgánicas de personas a las que admiran (influencers) que en la publicidad corporativa tradicional."
+                    },
+                    {
+                        q: "Una agencia de viajes quiere lanzar publicidad programática. ¿Qué caracteriza a este tipo de publicidad?",
+                        options: [
+                            "Anuncios estáticos que no pueden personalizarse.",
+                            "Compra automatizada de espacios publicitarios en tiempo real.",
+                            "Uso exclusivo de anuncios de texto.",
+                            "Limitación en la segmentación demográfica."
+                        ],
+                        correctIndex: 1,
+                        rationale: "La programática utiliza algoritmos de IA y pujas en tiempo real (RTB) para comprar inventario publicitario en milisegundos, mostrando el anuncio ideal a la persona ideal en el momento preciso."
+                    }
+                ]
+            }
+        };
+
+        // --- ESTADO DE LA APP ---
+        let currentModuleId = 1;
+        let currentPart = 1;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let currentMistakes = [];
+        let globalQuestionOffset = 0;
+
+        const letters = ['A.', 'B.', 'C.', 'D.'];
+
+        const viewModules = document.getElementById('view-modules');
+        const viewSubmodules = document.getElementById('view-submodules');
+        const viewQuiz = document.getElementById('view-quiz');
+        const viewResults = document.getElementById('view-results');
+        const viewHistory = document.getElementById('view-history');
+
+        // --- NAVEGACIÓN ---
+        function goHome() {
+            viewQuiz.classList.add('hidden');
+            viewResults.classList.add('hidden');
+            viewHistory.classList.add('hidden');
+            viewSubmodules.classList.add('hidden');
+            viewModules.classList.remove('hidden');
+        }
+
+        function goBackToSubmodules() {
+            viewQuiz.classList.add('hidden');
+            viewResults.classList.add('hidden');
+            viewSubmodules.classList.remove('hidden');
+        }
+
+        function showParts(moduleId) {
+            currentModuleId = moduleId;
+            const totalQs = quizData[moduleId].questions.length;
+
+            if (totalQs === 0) {
+                alert("Primero debes pegar el código con las preguntas de este módulo.");
+                return;
+            }
+
+            viewModules.classList.add('hidden');
+            viewResults.classList.add('hidden');
+            viewHistory.classList.add('hidden');
+            viewSubmodules.classList.remove('hidden');
+
+            document.getElementById('submodules-title').innerText = quizData[moduleId].title;
+
+            const mid = Math.ceil(totalQs / 2);
+
+            document.getElementById('submodules-grid').innerHTML = `
+                <button class="module-btn" onclick="startModule(${moduleId}, 1, ${mid})">
+                    <h3>Parte 1</h3>
+                    <p>Preguntas 1 a ${mid}</p>
+                </button>
+                <button class="module-btn" onclick="startModule(${moduleId}, 2, ${mid})">
+                    <h3>Parte 2</h3>
+                    <p>Preguntas ${mid + 1} a ${totalQs}</p>
+                </button>
+            `;
+        }
+
+        // --- LÓGICA DEL QUIZ ---
+        function startModule(moduleId, part, mid) {
+            currentModuleId = moduleId;
+            currentPart = part;
+            const allQs = quizData[moduleId].questions;
+
+            if (part === 1) {
+                currentQuestions = allQs.slice(0, mid);
+                globalQuestionOffset = 0;
+            } else {
+                currentQuestions = allQs.slice(mid);
+                globalQuestionOffset = mid;
+            }
+
+            currentIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            currentMistakes = [];
+
+            document.getElementById('module-title-display').innerText = `${quizData[moduleId].title} (Parte ${part})`;
+            viewSubmodules.classList.add('hidden');
+            viewQuiz.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderProgressBar() {
+            const bar = document.getElementById('progress-bar');
+            bar.innerHTML = '';
+            for (let i = 0; i < currentQuestions.length; i++) {
+                const seg = document.createElement('div');
+                seg.className = 'segment';
+                if (i <= currentIndex) seg.classList.add('active');
+                bar.appendChild(seg);
+            }
+            document.getElementById('progress-text').innerText = `${currentIndex + 1}/${currentQuestions.length}`;
+        }
+
+        function renderQuestion() {
+            renderProgressBar();
+            const q = currentQuestions[currentIndex];
+
+            document.getElementById('q-number').innerText = `${globalQuestionOffset + currentIndex + 1}.`;
+            document.getElementById('q-text').innerText = q.q;
+
+            document.getElementById('btn-prev').disabled = (currentIndex === 0);
+            document.getElementById('btn-next').style.display = 'none';
+            document.getElementById('rationale-container').style.display = 'none';
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            const answeredIndex = userAnswers[currentIndex];
+
+            q.options.forEach((optText, i) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                optDiv.innerHTML = `<div class="option-letter">${letters[i]}</div><div class="option-text">${optText}</div>`;
+
+                if (answeredIndex === null) {
+                    optDiv.onclick = () => handleSelection(i, optDiv);
+                } else {
+                    optDiv.classList.add('disabled');
+                    if (i === q.correctIndex) optDiv.classList.add('correct-answer');
+                    else if (i === answeredIndex) optDiv.classList.add('wrong-answer');
+                }
+                optsContainer.appendChild(optDiv);
+            });
+
+            if (answeredIndex !== null) showRationale(q);
+        }
+
+        function handleSelection(selectedIndex, clickedDiv) {
+            const q = currentQuestions[currentIndex];
+            userAnswers[currentIndex] = selectedIndex;
+
+            const allOptions = document.querySelectorAll('.option');
+            allOptions.forEach(opt => { opt.classList.add('disabled'); opt.onclick = null; });
+
+            if (selectedIndex === q.correctIndex) {
+                clickedDiv.classList.add('correct-answer');
+            } else {
+                clickedDiv.classList.add('wrong-answer');
+                allOptions[q.correctIndex].classList.add('correct-answer');
+
+                currentMistakes.push({
+                    pregunta: `${globalQuestionOffset + currentIndex + 1}. ${q.q}`,
+                    tuRespuesta: q.options[selectedIndex],
+                    correcta: q.options[q.correctIndex]
+                });
+            }
+            showRationale(q);
+        }
+
+        function showRationale(q) {
+            document.getElementById('rationale-text').innerText = q.rationale;
+            document.getElementById('rationale-container').style.display = 'block';
+            const btnNext = document.getElementById('btn-next');
+            btnNext.innerText = (currentIndex === currentQuestions.length - 1) ? "Finalizar" : "Siguiente";
+            btnNext.style.display = 'block';
+        }
+
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+        function nextQuestion() { if (currentIndex < currentQuestions.length - 1) { currentIndex++; renderQuestion(); } else { finishQuiz(); } }
+
+        // --- RESULTADOS E HISTORIAL ---
+        function finishQuiz() {
+            viewQuiz.classList.add('hidden');
+            viewResults.classList.remove('hidden');
+
+            let correctCount = userAnswers.filter((ans, i) => ans === currentQuestions[i].correctIndex).length;
+            let total = currentQuestions.length;
+            let percentage = (correctCount / total) * 100;
+
+            document.getElementById('final-correct').innerText = correctCount;
+            document.getElementById('final-total').innerText = total;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const msgEl = document.getElementById('result-message');
+            const scoreText = document.getElementById('result-score-text');
+            emojiEl.className = 'results-emoji';
+
+            if (percentage >= 70) {
+                emojiEl.innerText = '🥳'; emojiEl.classList.add('anim-happy');
+                msgEl.innerText = '¡Excelente trabajo!'; scoreText.style.color = 'var(--color-correct)';
+            } else {
+                emojiEl.innerText = '😢'; emojiEl.classList.add('anim-sad');
+                msgEl.innerText = 'Necesitas repasar más'; scoreText.style.color = 'var(--color-incorrect)';
+            }
+            saveHistory(`${quizData[currentModuleId].title} (Parte ${currentPart})`, correctCount, total, currentMistakes);
+        }
+
+        function saveHistory(moduleName, score, total, mistakes) {
+            let history = JSON.parse(localStorage.getItem('umaMarketingHistory')) || [];
+            let date = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+            history.unshift({ moduleName, score, total, date, mistakes });
+            localStorage.setItem('umaMarketingHistory', JSON.stringify(history));
+        }
+
+        function showHistory() {
+            viewModules.classList.add('hidden'); viewResults.classList.add('hidden'); viewSubmodules.classList.add('hidden');
+            viewHistory.classList.remove('hidden');
+
+            const container = document.getElementById('history-container');
+            let history = JSON.parse(localStorage.getItem('umaMarketingHistory')) || [];
+
+            if (history.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:gray;">Aún no hay intentos registrados.</p>';
+                return;
+            }
+            container.innerHTML = history.map(h => `
+                <div class="history-item">
+                    <div class="history-header"><span>${h.moduleName}</span><span>Nota: ${h.score}/${h.total}</span></div>
+                    <div style="font-size:0.8rem; color:gray; margin-bottom:10px;">Fecha: ${h.date}</div>
+                    ${h.mistakes.length === 0 ? '<div style="color:green; font-weight:bold;">¡Perfecto! Sin errores.</div>' :
+                    `<strong>Errores a repasar (${h.mistakes.length}):</strong>` +
+                    h.mistakes.map(m => `<div class="mistake-log"><div><strong>${m.pregunta}</strong></div><div><span>❌ Marcaste:</span> ${m.tuRespuesta}</div><div><span class="corr">✅ Correcta:</span> ${m.correcta}</div></div>`).join('')
+                }
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() {
+            if (confirm("¿Seguro que quieres borrar todo el historial?")) {
+                localStorage.removeItem('umaMarketingHistory');
+                showHistory();
+            }
+        }
+    </script>
+</body>
+
+</html>
