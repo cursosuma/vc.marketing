@@ -501,6 +501,81 @@
                 text-align: center;
             }
         }
+        /* Ajustes visuales y de interacción */
+        :root {
+            color-scheme: light;
+            --shadow-card: 0 12px 36px rgba(32, 33, 36, .07);
+            --shadow-option: 0 3px 12px rgba(32, 33, 36, .06);
+            --focus-ring: 0 0 0 3px rgba(217, 48, 37, .22);
+        }
+
+        body { padding: clamp(16px, 4vw, 40px); align-items: flex-start; }
+        .app-container { max-width: 940px; margin: auto; }
+        .card { border-radius: 20px; padding: clamp(22px, 5vw, 48px); box-shadow: var(--shadow-card); }
+        .modules-header { margin-bottom: 36px; padding-top: 8px; }
+        .modules-header h1 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+        .modules-header p { line-height: 1.6; }
+        .btn-history-top { position: static; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-bottom: 22px; border-radius: 999px; padding: 10px 18px; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+        .btn-history-top:hover { background: #b3261e; box-shadow: 0 5px 14px rgba(217,48,37,.2); transform: translateY(-1px); }
+        .modules-grid { gap: 16px; }
+        .module-btn { min-height: 144px; padding: 24px; border-radius: 16px; box-shadow: 0 2px 8px rgba(32,33,36,.03); }
+        .module-btn h3 { font-size: 1.08rem; }
+        .module-btn p { line-height: 1.55; }
+        .quiz-header { gap: 16px; padding-bottom: 18px; margin-bottom: 24px; }
+        .quiz-title { line-height: 1.45; }
+        .icon-btn { flex: 0 0 44px; width: 44px; height: 44px; }
+        .progress-section { gap: 14px; margin-bottom: 34px; }
+        .progress-segments { gap: 5px; }
+        .segment { height: 7px; }
+        .question-container { gap: 12px; margin-bottom: 22px; }
+        .question-number { color: var(--color-primary); font-size: 1.08rem; font-weight: 700; padding-top: 2px; }
+        .question-text { font-size: clamp(1.12rem, 2.2vw, 1.38rem); line-height: 1.55; font-weight: 600; }
+        .options-container { gap: 10px; margin-left: 32px; }
+        .option { width: 100%; min-height: 58px; padding: 15px 18px; border: 1px solid var(--border-color); border-radius: 14px; box-shadow: 0 1px 2px rgba(32,33,36,.02); text-align: left; line-height: 1.5; }
+        button.option { appearance: none; color: var(--text-main); font: inherit; }
+        button.option:disabled { opacity: 1; }
+        .option:hover:not(.disabled) { border-color: #bdc1c6; box-shadow: var(--shadow-option); transform: translateY(-1px); }
+        .option-letter { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: .84rem; font-weight: 700; }
+        .option.correct-answer { border-color: var(--color-correct); }
+        .option.wrong-answer { border-color: var(--color-incorrect); }
+        .option.correct-answer .option-letter { color: var(--color-correct); }
+        .option.wrong-answer .option-letter { color: var(--color-incorrect); }
+        .rationale { margin-left: 32px; padding: 20px 22px; border-radius: 12px; line-height: 1.65; }
+        .rationale strong { margin-bottom: 7px; }
+        .quiz-footer { gap: 12px; margin-top: 34px; }
+        .btn-nav, .btn-home { min-height: 48px; padding: 12px 24px; font-weight: 600; }
+        .btn-nav { border-radius: 12px; }
+        .btn-nav:hover:not(:disabled) { background: #b3261e; box-shadow: 0 5px 14px rgba(217,48,37,.18); transform: translateY(-1px); }
+        .btn-nav:disabled { background: #E8EAED; color: #70757a; }
+        .btn-home { border-radius: 12px; }
+        .history-item { padding: 20px; border-radius: 14px; }
+        .history-header { gap: 12px; line-height: 1.45; }
+        .mistake-log { padding: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+        :where(button, .option):focus-visible { outline: none; box-shadow: var(--focus-ring); }
+        .option.disabled { cursor: default; }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 22px 18px; border-radius: 18px; }
+            .modules-header { margin-bottom: 26px; }
+            .modules-grid { grid-template-columns: 1fr; gap: 12px; }
+            .module-btn { min-height: 112px; padding: 20px; }
+            .quiz-header { align-items: flex-start; }
+            .progress-section { gap: 10px; margin-bottom: 28px; }
+            .progress-segments { gap: 3px; }
+            .segment { height: 6px; }
+            .question-container { gap: 9px; }
+            .question-text { font-size: 1.13rem; }
+            .options-container, .rationale { margin-left: 0; }
+            .option { min-height: 60px; padding: 14px 13px; gap: 11px; }
+            .option-letter { flex-basis: 28px; width: 28px; height: 28px; }
+            .quiz-footer { position: sticky; bottom: 0; padding-top: 10px; margin-top: 24px; background: linear-gradient(180deg, rgba(255,255,255,0), #fff 24%); }
+            .btn-nav { flex: 1; padding: 12px 14px; }
+            .results-screen { padding: 28px 8px; }
+            .history-header { flex-direction: column; gap: 4px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 
@@ -579,13 +654,13 @@
                 </button>
             </div>
             <div class="progress-section">
-                <div class="progress-segments" id="progress-bar"></div>
-                <div class="progress-text" id="progress-text">1/x</div>
+                <div class="progress-segments" id="progress-bar" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1"></div>
+                <div class="progress-text" id="progress-text" aria-live="polite">1/x</div>
             </div>
             <div id="quiz-content">
                 <div class="question-container">
                     <div class="question-number" id="q-number">1.</div>
-                    <div class="question-text" id="q-text">Cargando...</div>
+                    <div class="question-text" id="q-text" aria-live="polite">Cargando...</div>
                 </div>
                 <div class="options-container" id="options-container"></div>
                 <div class="rationale" id="rationale-container">
@@ -1702,6 +1777,8 @@
                 bar.appendChild(seg);
             }
             document.getElementById('progress-text').innerText = `${currentIndex + 1}/${currentQuestions.length}`;
+            bar.setAttribute('aria-valuemax', currentQuestions.length);
+            bar.setAttribute('aria-valuenow', currentIndex + 1);
         }
 
         function renderQuestion() {
@@ -1717,17 +1794,22 @@
 
             const optsContainer = document.getElementById('options-container');
             optsContainer.innerHTML = '';
+            optsContainer.setAttribute('role', 'group');
+            optsContainer.setAttribute('aria-label', 'Opciones de respuesta');
             const answeredIndex = userAnswers[currentIndex];
 
             q.options.forEach((optText, i) => {
-                const optDiv = document.createElement('div');
+                const optDiv = document.createElement('button');
+                optDiv.type = 'button';
                 optDiv.className = 'option';
+                optDiv.setAttribute('aria-pressed', answeredIndex === i ? 'true' : 'false');
                 optDiv.innerHTML = `<div class="option-letter">${letters[i]}</div><div class="option-text">${optText}</div>`;
 
                 if (answeredIndex === null) {
                     optDiv.onclick = () => handleSelection(i, optDiv);
                 } else {
                     optDiv.classList.add('disabled');
+                    optDiv.disabled = true;
                     if (i === q.correctIndex) optDiv.classList.add('correct-answer');
                     else if (i === answeredIndex) optDiv.classList.add('wrong-answer');
                 }
@@ -1742,7 +1824,7 @@
             userAnswers[currentIndex] = selectedIndex;
 
             const allOptions = document.querySelectorAll('.option');
-            allOptions.forEach(opt => { opt.classList.add('disabled'); opt.onclick = null; });
+            allOptions.forEach((opt, index) => { opt.classList.add('disabled'); opt.onclick = null; opt.disabled = true; opt.setAttribute('aria-pressed', index === selectedIndex ? 'true' : 'false'); });
 
             if (selectedIndex === q.correctIndex) {
                 clickedDiv.classList.add('correct-answer');
